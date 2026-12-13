@@ -1,6 +1,8 @@
-# Tugas UAS Machine Learning: K-Means Clustering, PCA, dan Q-Learning
+# 🚀 Tugas UAS - Machine Learning (2026_class)
 
-Repositori ini berisi penyelesaian lengkap Ujian Akhir Semester (UAS) mata kuliah Machine Learning yang mengimplementasikan algoritma **K-Means Clustering**, **Principal Component Analysis (PCA)**, dan **Tabular Q-Learning** secara mandiri menggunakan NumPy, Pandas, dan Matplotlib, serta dilengkapi validasi perbandingan terhadap `scikit-learn`.
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white) ![Jupyter Notebook](https://img.shields.io/badge/Jupyter-Notebook-F37626?style=for-the-badge&logo=jupyter&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white) ![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+
+Repositori ini berisi penyelesaian **Tugas Ujian Akhir Semester (UAS)** untuk mata kuliah Machine Learning. Project ini mencakup alur lengkap implementasi algoritma Unsupervised Learning dan Reinforcement Learning secara mandiri menggunakan NumPy, mulai dari pemrosesan data awal (data preprocessing), reduksi dimensi (PCA), pengelompokan data (K-Means Clustering), pelatihan agen cerdas (Tabular Q-Learning), hingga evaluasi dan perbandingan performa model dengan `scikit-learn`.
 
 ---
 
