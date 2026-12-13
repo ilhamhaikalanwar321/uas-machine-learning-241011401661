@@ -38,6 +38,8 @@ Repositori ini berisi penyelesaian **Tugas Ujian Akhir Semester (UAS)** untuk ma
 | Kelas | Reguler C |
 | Mata Kuliah | Machine Learning |
 | Random State | `61` (2 digit terakhir NIM untuk reprodusibilitas) |
+| Instagram | [@ilhamhaikal.a](https://www.instagram.com/ilhamhaikal.a/) |
+| Email | [84ilhamhaikalanwar@gmail.com](mailto:84ilhamhaikalanwar@gmail.com) |
 
 ---
 
@@ -179,5 +181,12 @@ Pencarian rute optimal oleh robot pada labirin `7 x 9` dari `S (0,0)` menuju `G 
 ---
 
 <div align="center">
+  <a href="https://www.instagram.com/ilhamhaikal.a/">
+    <img src="https://img.shields.io/badge/Instagram-@ilhamhaikal.a-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" />
+  </a>
+  <a href="mailto:84ilhamhaikalanwar@gmail.com">
+    <img src="https://img.shields.io/badge/Email-84ilhamhaikalanwar%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+  </a>
+  <br /><br />
   <sub>Disusun oleh <b>Ilham Haikal Anwar</b> (241011401661) • Kelas Reguler C • UAS Machine Learning 2026</sub>
 </div>
