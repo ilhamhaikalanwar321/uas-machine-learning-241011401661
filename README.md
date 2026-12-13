@@ -1,19 +1,27 @@
-# Tugas UAS: K-Means, PCA, & Q-Learning
+# Tugas UAS Machine Learning: K-Means Clustering, PCA, dan Q-Learning
 
-**Mata Kuliah:** Machine Learning  
-**Nama:** Ilham Haikal Anwar  
-**NIM:** 241011401661  
-**Kelas:** Reg C  
-**Random State:** `61` (2 digit terakhir NIM)
+Repositori ini berisi penyelesaian lengkap Ujian Akhir Semester (UAS) mata kuliah Machine Learning yang mengimplementasikan algoritma **K-Means Clustering**, **Principal Component Analysis (PCA)**, dan **Tabular Q-Learning** secara mandiri menggunakan NumPy, Pandas, dan Matplotlib, serta dilengkapi validasi perbandingan terhadap `scikit-learn`.
 
 ---
 
-## 📁 Struktur Repositori
+## Identitas Mahasiswa
+
+| Atribut | Keterangan |
+|---|---|
+| Nama | Ilham Haikal Anwar |
+| NIM | 241011401661 |
+| Kelas | Reguler C |
+| Mata Kuliah | Machine Learning |
+| Random State | `61` (2 digit terakhir NIM) |
+
+---
+
+## Struktur Repositori
 
 ```text
 uas-machine-learning-241011401661/
-├── README.md              # Dokumentasi, tahapan pengerjaan, penggunaan, dan ringkasan hasil
-├── tugas_UAS.ipynb        # Notebook utama (sudah dijalankan lengkap dengan seluruh output & grafik)
+├── README.md              # Dokumentasi proyek, metodologi, dan ringkasan hasil
+├── tugas_UAS.ipynb        # Notebook utama (sudah dijalankan lengkap dengan output dan grafik)
 ├── Kopi_Data.csv          # Dataset pelanggan kedai kopi (120 baris, 2 fitur)
 ├── Smartphone_Data.csv    # Dataset spesifikasi smartphone (120 baris, 7 fitur)
 └── Maze_Map.csv           # Peta labirin 7x9 untuk Q-Learning (dengan sel lumpur 'M')
@@ -21,76 +29,89 @@ uas-machine-learning-241011401661/
 
 ---
 
-## 📊 Ringkasan Hasil
+## Ringkasan Metodologi dan Hasil
 
 ### Bagian A – K-Means Clustering (`Kopi_Data.csv`)
-- **Scaling:** `StandardScaler` (`mean_ = [13.125, 63.925]`, `std_ = [6.994, 35.101]`).
-- **Sensitivitas Inisialisasi:** Pada $K=4$ dengan 10 `random_state` (61–70), 9 percobaan konvergen ke inertia `23.6910`, sementara `rs=63` terjebak di *local minimum* `45.7919`. Fungsi `kmeans_best` memilih model dengan inertia terkecil.
-- **K Terpilih:** **$K = 4$** (didukung oleh Elbow Method dan Silhouette Score tertinggi = **`0.6325`**).
-- **Segmen Pelanggan:**
-  - Cluster 0: *Pelanggan Loyal Premium* (31 pelanggan)
-  - Cluster 1: *Pelanggan Sesekali Royal* (24 pelanggan)
-  - Cluster 2: *Pelanggan Rutin Hemat* (35 pelanggan)
-  - Cluster 3: *Pelanggan Kasual / Jarang* (30 pelanggan)
-- **Prediksi Pelanggan Baru:** P1→C2, P2→C3, P3→C1, P4→C0, P5→C1 (posisi P5 paling meragukan karena selisih jarak ke dua centroid terdekat hanya `0.1689`).
+Segmentasi 120 pelanggan kedai kopi berdasarkan jumlah kunjungan per bulan (`Kunjungan`) dan rata-rata belanja per kunjungan (`Belanja`).
+
+- **Standardisasi (`StandardScaler`):** `mean_ = [13.125, 63.925]` dan `std_ = [6.994, 35.101]` untuk menyamakan skala kedua fitur sebelum perhitungan jarak Euclidean.
+- **Sensitivitas Inisialisasi (`kmeans_best`):** Dari 10 percobaan (`random_state` 61–70) pada `K = 4`, sebanyak 9 percobaan konvergen ke inertia `23.6910`, sementara `random_state = 63` terjebak di local minimum `45.7919`. Fungsi `kmeans_best` memilih model dengan inertia terkecil.
+- **Pemilihan K Optimal:** `K = 4` dipilih berdasarkan kesepakatan Elbow Method dan puncak Silhouette Score sebesar **`0.6325`**.
+- **Profil Segmen Pelanggan:**
+
+| Cluster | Nama Segmen | Jumlah Pelanggan | Rata-rata Kunjungan | Rata-rata Belanja | Rekomendasi Promosi |
+|---|---|---:|---:|---:|---|
+| 0 | Pelanggan Loyal Premium | 31 | 13.87 kali/bln | Rp 75.81 rb | Kartu member VIP dan poin loyalitas ganda |
+| 1 | Pelanggan Sesekali Royal | 24 | 10.33 kali/bln | Rp 121.79 rb | Paket bundling premium dan diskon transaksi besar |
+| 2 | Pelanggan Rutin Hemat | 35 | 21.80 kali/bln | Rp 27.91 rb | Paket langganan kopi harian dan upselling add-on |
+| 3 | Pelanggan Kasual / Jarang | 30 | 4.47 kali/bln | Rp 47.37 rb | Voucher comeback dan promo Beli 2 Gratis 1 |
+
+- **Prediksi Pelanggan Baru:** P1 -> C2, P2 -> C3, P3 -> C1, P4 -> C0, P5 -> C1. Pelanggan **P5** memiliki posisi paling meragukan (selisih jarak ke dua centroid terdekat hanya `0.1689`).
+
+---
 
 ### Bagian B – PCA + K-Means (`Smartphone_Data.csv`)
+Reduksi dimensi dan segmentasi 120 data smartphone berdasarkan 7 spesifikasi (`Harga`, `RAM`, `Storage`, `Kamera`, `Baterai`, `Berat`, `Layar`).
+
 - **Explained Variance PCA:**
-  - `PC1 = 44.52%`, `PC2 = 34.43%` → **2 komponen = `78.95%`** informasi.
-  - Dibutuhkan **3 komponen** (`85.81%`) untuk melampaui batas 80%.
-- **K Terpilih pada Ruang PCA:** **$K = 4$** (Silhouette Score = **`0.7101`**, Inertia = `57.9624`).
-- **Perbandingan PCA vs 7 Fitur Asli:** `118/120` smartphone (**98.33%**) dikelompokkan sama; hanya **2 data (1.67%)** yang berbeda.
-- **Segmen Smartphone:**
-  - Cluster 0: *Mid-Range Kamera / Ringan* (32 HP)
-  - Cluster 1: *Powerhouse / Baterai Jumbo* (30 HP)
-  - Cluster 2: *Flagship* (28 HP)
-  - Cluster 3: *Entry-Level* (30 HP)
+  - `PC1 = 44.52%` (merepresentasikan kelas harga dan performa).
+  - `PC2 = 34.43%` (merepresentasikan dimensi fisik dan kapasitas baterai).
+  - **2 Komponen = `78.95%`** informasi; dibutuhkan **3 komponen (`85.81%`)** untuk melampaui batas 80%.
+- **Clustering pada Ruang PCA:** `K = 4` terpilih dengan Silhouette Score **`0.7101`** dan Inertia `57.9624`.
+- **Konsistensi PCA vs 7 Fitur Asli:** `118/120` smartphone (**98.33%**) dikelompokkan ke segmen yang sama; hanya **2 data (1.67%)** yang berbeda.
+- **Profil Segmen Smartphone:**
+
+| Cluster | Nama Segmen | Jumlah HP | Karakteristik Utama |
+|---|---|---:|---|
+| 0 | Mid-Range Kamera / Ringan | 32 | Harga Rp 5.06 jt, kamera 85.12 MP, bodi paling ringan (178.09 g) |
+| 1 | Powerhouse / Baterai Jumbo | 30 | RAM 14.13 GB, baterai terbesar (6228 mAh), layar 6.79 inci |
+| 2 | Flagship | 28 | Harga tertinggi (Rp 14.71 jt), RAM 14.43 GB, kamera 130.36 MP |
+| 3 | Entry-Level | 30 | Harga terjangkau (Rp 1.56 jt), RAM 3.23 GB, storage 45.87 GB |
+
+- **Prediksi Smartphone Baru (Scaling -> PCA -> K-Means):** H1 -> Entry-Level (C3), H2 -> Flagship (C2), H3 -> Powerhouse (C1), H4 -> Mid-Range Kamera / Ringan (C0).
+
+---
 
 ### Bagian C – Q-Learning (`Maze_Map.csv`)
-- **Labirin:** Ukuran $7 \times 9$, `S` di `(0, 0)`, `G` di `(6, 0)`, `M` (lumpur, reward `-10`) di `(3, 1)`.
-- **Random Agent (1000 episode):** 54 `goal`, 918 `hole`, 28 `time out`.
-- **Q-Learning Training (500 episode, `alpha=0.1`, `gamma=0.9`, `epsilon_decay=0.99`):**
-  - Rata-rata reward 50 episode pertama: **`-40.92`** → 50 episode terakhir: **`+7.92`**.
-  - Mulai konsisten mencapai `G` (≥ 90%) pada episode **151–200**.
-- **Jalur Optimal yang Dipelajari (`mud_reward=-10`):**
-  - **10 langkah**, **Total Reward = `+11`**, **tidak melewati lumpur** (`(0,0) → (1,0) → (2,0) → (2,1) → (2,2) → (3,2) → (4,2) → (4,1) → (4,0) → (5,0) → (6,0)`).
-- **Eksperimen Reward Lumpur:**
-  - `-1` & `-2` → melewati lumpur (8 langkah, reward `+13` dan `+12`).
-  - `-5` & `-10` → memutar menghindari lumpur (10 langkah, reward `+11`).
-  - Titik impas kedua jalur (total reward sama `+11`): `mud_reward = -3`.
+Pencarian rute optimal oleh robot pada labirin `7 x 9` dari `S (0,0)` menuju `G (6,0)` dengan rintangan tembok `W`, lubang `H` (-20), dan sel lumpur `M` (-10).
 
-### Bagian D & Bonus
-- Jawaban konsep (*supervised/unsupervised/RL*, *inertia vs silhouette*, *PCA*, *exploration vs exploitation*, *reward hacking*) tersedia lengkap di notebook.
-- **Bonus (`scikit-learn`):** Implementasi NumPy buatan sendiri menghasilkan inertia, silhouette score, dan *explained variance ratio* yang konsisten dengan `scikit-learn`.
+- **Baseline Random Agent (1000 Episode):** `54` goal, `918` hole, `28` time out.
+- **Training Q-Learning (500 Episode, `alpha=0.1`, `gamma=0.9`, `epsilon_decay=0.99`):**
+  - Rata-rata total reward meningkat dari **`-40.92`** (50 episode awal) menjadi **`+7.92`** (50 episode akhir).
+  - Agent mulai konsisten mencapai goal (>= 90%) pada **episode 151–200**.
+- **Jalur Optimal (`mud_reward = -10`):** **10 langkah**, **Total Reward = `+11`**, **tidak melewati lumpur** (`(0,0) -> (1,0) -> (2,0) -> (2,1) -> (2,2) -> (3,2) -> (4,2) -> (4,1) -> (4,0) -> (5,0) -> (6,0)`).
+- **Eksperimen Variasi Reward Lumpur:**
+  - `mud_reward = -1` dan `-2` -> melewati lumpur (8 langkah, reward `+13` dan `+12`).
+  - `mud_reward = -5` dan `-10` -> memutar menghindari lumpur (10 langkah, reward `+11`).
+  - Titik impas kedua jalur (reward sama `+11`): **`mud_reward = -3`**.
+- **Eksperimen Hyperparameter:** `alpha = 0.01` terlalu lambat untuk konvergen dalam 500 episode (`time out`), sedangkan `epsilon_decay = 0.999` mempertahankan eksplorasi terlalu tinggi sehingga rata-rata reward training rendah (`-23.68`) meski jalur greedy sudah benar.
 
 ---
 
-## 🛠️ Tahapan Pengerjaan
-
-1. **Implementasi Mandiri (NumPy):** Menulis class `StandardScaler`, `KMeans`, `silhouette_score`, `PCA`, `GridWorld`, `QLearning`, dan fungsi `draw_grid`.
-2. **Bagian A (K-Means):** Eksplorasi `Kopi_Data.csv`, scaling, uji sensitivitas inisialisasi (`kmeans_best`), evaluasi Elbow & Silhouette, profiling segmen, dan prediksi pelanggan baru.
-3. **Bagian B (PCA + K-Means):** Analisis korelasi `Smartphone_Data.csv`, perhitungan *explained variance* & *scree plot*, reduksi dimensi ke 2D, evaluasi clustering di ruang PCA vs 7D, profiling z-score, biplot, dan prediksi HP baru.
-4. **Bagian C (Q-Learning):** Modifikasi `GridWorld` untuk sel lumpur `M`, simulasi random agent, training Q-Learning, visualisasi policy & jalur, eksperimen reward lumpur (`-1, -2, -5, -10, -3`), serta eksperimen hyperparameter (`alpha` & `epsilon_decay`).
-5. **Bagian D & Bonus:** Menjawab pertanyaan konseptual dan membandingkan implementasi NumPy dengan `scikit-learn`.
+### Bagian D dan Bonus
+- **Bagian D (Pemahaman Konsep):** Pembahasan lengkap mengenai perbedaan Supervised/Unsupervised/RL, kelemahan inertia vs kelebihan silhouette score, informasi yang hilang pada PCA, dilema exploration vs exploitation, serta bahaya reward hacking pada desain reward.
+- **Bonus (`scikit-learn`):** Implementasi mandiri NumPy terbukti konsisten dengan `scikit-learn` pada nilai inertia, silhouette score, explained variance ratio, dan pembagian cluster.
 
 ---
 
-## 🚀 Cara Penggunaan
+## Cara Menjalankan Proyek
 
-1. **Clone repositori:**
+1. **Clone repositori via SSH:**
    ```bash
    git clone git@github.com:ilhamhaikalanwar321/uas-machine-learning-241011401661.git
    cd uas-machine-learning-241011401661
    ```
-2. **Install dependensi:**
+
+2. **Install dependensi Python:**
    ```bash
    pip install numpy pandas matplotlib scikit-learn jupyter nbconvert
    ```
-3. **Buka atau jalankan notebook:**
+
+3. **Buka atau jalankan ulang seluruh notebook:**
    ```bash
    jupyter notebook tugas_UAS.ipynb
    ```
-   Atau jalankan ulang seluruh sel dari terminal:
+   Atau eksekusi langsung melalui terminal:
    ```bash
    python -m nbconvert --to notebook --execute --inplace tugas_UAS.ipynb
    ```
