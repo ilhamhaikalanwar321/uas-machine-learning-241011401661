@@ -1,6 +1,6 @@
 # 🚀 Tugas UAS - Machine Learning (2026_class)
 
-![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white) ![Jupyter Notebook](https://img.shields.io/badge/Jupyter-Notebook-F37626?style=for-the-badge&logo=jupyter&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white) ![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white) ![Jupyter Notebook](https://img.shields.io/badge/Jupyter-Notebook-F37626?style=for-the-badge&logo=jupyter&logoColor=white) ![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white) ![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge&logo=python&logoColor=white)
 
 Repositori ini berisi penyelesaian **Tugas Ujian Akhir Semester (UAS)** untuk mata kuliah Machine Learning. Project ini mencakup alur lengkap implementasi algoritma Unsupervised Learning dan Reinforcement Learning secara mandiri menggunakan NumPy, mulai dari pemrosesan data awal (data preprocessing), reduksi dimensi (PCA), pengelompokan data (K-Means Clustering), pelatihan agen cerdas (Tabular Q-Learning), hingga evaluasi dan perbandingan performa model dengan `scikit-learn`.
 
