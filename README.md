@@ -3,7 +3,7 @@
 **Mata Kuliah:** Machine Learning  
 **Nama:** Ilham Haikal Anwar  
 **NIM:** 241011401661  
-**Kelas:** Reg B / Reg C  
+**Kelas:** Reg C  
 **Random State:** `61` (2 digit terakhir NIM)
 
 ---
