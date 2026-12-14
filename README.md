@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🚀 Tugas UAS - Machine Learning (2026_class)
+# 🚀 Tugas UAS - Machine Learning (2026)
 
 [![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=720&lines=K-Means+Clustering+%7C+PCA+Dimensionality+Reduction;Tabular+Q-Learning+Reinforcement+Learning;Implemented+from+Scratch+with+NumPy+%26+Matplotlib)](https://git.io/typing-svg)
 
